@@ -18,7 +18,7 @@ export const Route = createFileRoute('/developers')({
 // In dev mode, the production API is not deployed yet — use local Wrangler dev server.
 // In production, use the deployed API base URL from the environment variable.
 // Fallback to the canonical production URL when VITE_API_BASE_URL is not set at build time.
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'https://api.masjidsentral.my'
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'https://api.masjidsentral.workers.dev'
 const OPENAPI_URL = import.meta.env.DEV
   ? 'http://localhost:8787/openapi.json'
   : `${API_BASE}/openapi.json`
@@ -51,7 +51,7 @@ function ScalarApiReference() {
         existing.addEventListener('load', () => initScalar(container), { once: true })
         existing.addEventListener('error', () => {
           container.innerHTML =
-            '<p style="color: var(--muted-foreground); font-size: 0.875rem">API Reference failed to load. Please refresh or visit <a href="https://api.masjidsentral.my/openapi.json">openapi.json</a> directly.</p>'
+            '<p style="color: var(--muted-foreground); font-size: 0.875rem">API Reference failed to load. Please refresh or visit <a href="https://api.masjidsentral.workers.dev/openapi.json">openapi.json</a> directly.</p>'
         }, { once: true })
       }
     }
